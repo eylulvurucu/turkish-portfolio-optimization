@@ -50,16 +50,21 @@ This project looks for portfolios that hold up in both TL and USD terms.
 
 **4. Out-of-sample test, January 2022 to November 2026 (portfolios fixed on 1 January 2022 and held):**
 
-| Strategy | Annual return (TL) | Annual return (USD) | Volatility | Max drawdown | 100k TL → |
-|---|---|---|---|---|---|
-| Minimum-risk portfolio | 51.9% | 15.7% | 22.2% | −20.9% | 775,704 TL |
-| Max-Sharpe portfolio | 49.0% | 13.4% | 23.5% | −24.2% | 704,737 TL |
-| Equal weight (1/N) | 55.8% | 18.6% | 28.8% | −22.0% | 878,041 TL |
-| BIST 100 | 42.7% | 8.6% | 29.2% | −29.6% | 569,734 TL |
-| TL deposit (assumed 35%) | 35.0% | 2.8% | — | 0.0% | 435,325 TL |
+| Strategy | Annual return (TL) | Annual return (USD) | Volatility | Max drawdown | 100k TL → | Sharpe* |
+|---|---|---|---|---|---|---|
+| Minimum-risk portfolio | 51.8% | 15.6% | 22.2% | −20.9% | 774,503 TL | 0.46 |
+| Max-Sharpe portfolio | 49.0% | 13.5% | 23.5% | −24.3% | 706,687 TL | 0.31 |
+| Equal weight (1/N) | 55.7% | 18.6% | 28.8% | −22.0% | 876,603 TL | 0.49 |
+| BIST 100 | 42.5% | 8.5% | 29.1% | −29.6% | 568,068 TL | 0.03 |
+| TL deposit (actual rates, TCMB) | 41.6% | 7.9% | 1.7% | 0.0% | 551,848 TL | — |
+
+\*Sharpe = (annual return − TL deposit return) / volatility, over the test period.
+
+The TL deposit uses actual Central Bank of Turkey data: the monthly average rate on TL deposits with up to 3 months' maturity (EVDS series `TP.TRY.MT02`). It averaged about 14% a year in 2015–2021 and about 42% in 2022–2026.
 
 - **All three diversified strategies beat BIST 100 and TL deposits, in both TL and USD terms.** The minimum-risk portfolio earned about 9 percentage points more per year than BIST 100, with lower volatility and a shallower drawdown.
-- **The simple equal-weight portfolio did as well as the optimised ones.** This matches a well-known result (DeMiguel, Garlappi & Uppal, 2009): past average returns are poor estimates of future returns.
+- **BIST 100 barely beat a bank deposit.** It returned 42.5% a year against 41.6% for deposits, but with 29% volatility and a 30% drawdown. Its Sharpe ratio was close to zero.
+- **The simple equal-weight portfolio did as well as the optimised ones**, and slightly better on a risk-adjusted basis. This matches a well-known result (DeMiguel, Garlappi & Uppal, 2009): past average returns are poor estimates of future returns.
 - The max-Sharpe portfolio relies most on those return estimates, and it did worst of the three optimised strategies. The minimum-risk portfolio uses only the covariance matrix, which is more stable over time, and it held up better.
 - This result motivates Stages 2–3, which focus on robust estimation.
 
@@ -67,8 +72,8 @@ This project looks for portfolios that hold up in both TL and USD terms.
 
 - **Only one train/test split.** A rolling (walk-forward) backtest is planned for Stage 3.
 - **Survivorship bias.** The stocks are large companies that still exist today.
-- **TL deposit rates are assumed constants for now.** They will be replaced with Central Bank of Turkey (EVDS) data.
-- **No transaction costs or taxes.**
+- **The max-Sharpe frontier analysis still uses a constant deposit rate of 22%.** The backtest uses actual TCMB rates, and the frontier will be updated in Stage 2.
+- **No transaction costs or taxes**, including the withholding tax on deposit interest.
 - **Past performance does not guarantee future results.** This is an educational project, not investment advice.
 
 ## Roadmap
@@ -82,8 +87,9 @@ This project looks for portfolios that hold up in both TL and USD terms.
 
 | File | Contents |
 |---|---|
-| `01_veri_cekme.ipynb` | First 7-asset analysis: data, growth chart, risk table, correlation and first Markowitz model |
-| `02_genis_evren.ipynb` | 25-asset universe: risk table, efficient frontier, weight caps, max-Sharpe and backtest |
+| `01_veri_cekme.ipynb` | All of Stage 1. It starts with a first 7-asset analysis (data, growth chart, risk table, correlation, first Markowitz model), then moves to the 25-asset universe (efficient frontier, weight caps, max-Sharpe and backtest) |
+| `02_tcmb_verisi.ipynb` | Central Bank of Turkey (EVDS) data: TL deposit rates and CPI, with yearly averages |
+| `data/` | Saved TCMB data (monthly deposit rates and CPI) |
 | `requirements.txt` | Python packages |
 
 Notebook comments are in Turkish.
@@ -96,6 +102,8 @@ jupyter notebook
 ```
 
 Gurobi requires a licence. Free academic licences are available at gurobi.com.
+
+TCMB data needs a free EVDS API key. Register at evds3.tcmb.gov.tr and set it as an environment variable named `EVDS_API_KEY`. Never write the key into a notebook.
 
 ## Author
 
