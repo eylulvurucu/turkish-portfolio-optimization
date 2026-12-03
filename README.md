@@ -50,20 +50,24 @@ This project looks for portfolios that hold up in both TL and USD terms.
 
 **4. Out-of-sample test, January 2022 to November 2026 (portfolios fixed on 1 January 2022 and held):**
 
-| Strategy | Annual return (TL) | Annual return (USD) | Volatility | Max drawdown | 100k TL → | Sharpe* |
-|---|---|---|---|---|---|---|
-| Minimum-risk portfolio | 51.8% | 15.6% | 22.2% | −20.9% | 774,503 TL | 0.46 |
-| Max-Sharpe portfolio | 49.0% | 13.5% | 23.5% | −24.3% | 706,687 TL | 0.31 |
-| Equal weight (1/N) | 55.7% | 18.6% | 28.8% | −22.0% | 876,603 TL | 0.49 |
-| BIST 100 | 42.5% | 8.5% | 29.1% | −29.6% | 568,068 TL | 0.03 |
-| TL deposit (actual rates, TCMB) | 41.6% | 7.9% | 1.7% | 0.0% | 551,848 TL | — |
+| Strategy | Annual return (TL) | Annual return (USD) | **Real return** | Volatility | Max drawdown | 100k TL → | Real value of 100k TL | Sharpe* |
+|---|---|---|---|---|---|---|---|---|
+| Minimum-risk portfolio | 51.4% | 15.4% | **+3.2%** | 22.2% | −20.9% | 768,938 TL | 116,587 TL | 0.44 |
+| Max-Sharpe portfolio | 48.9% | 13.4% | **+1.4%** | 23.5% | −24.3% | 706,718 TL | 107,154 TL | 0.31 |
+| Equal weight (1/N) | 55.5% | 18.5% | **+5.9%** | 28.8% | −22.0% | 875,644 TL | 132,766 TL | 0.48 |
+| BIST 100 | 42.2% | 8.4% | **−3.1%** | 29.1% | −29.6% | 565,125 TL | 85,685 TL | 0.02 |
+| TL deposit (actual rates, TCMB) | 41.6% | 7.9% | **−3.5%** | 1.7% | 0.0% | 553,484 TL | 83,920 TL | — |
 
 \*Sharpe = (annual return − TL deposit return) / volatility, over the test period.
 
+**Real return** strips out inflation, using the official CPI from the Central Bank of Turkey (EVDS series `TP.TUKFIY2025.GENEL`, 2025=100). **Real value of 100k TL** is the purchasing power of the final amount, in end-2021 prices. Consumer prices rose about 6.6 times between December 2021 and November 2026.
+
 The TL deposit uses actual Central Bank of Turkey data: the monthly average rate on TL deposits with up to 3 months' maturity (EVDS series `TP.TRY.MT02`). It averaged about 14% a year in 2015–2021 and about 42% in 2022–2026.
 
+- **A bank deposit and BIST 100 both lost purchasing power.** After inflation, a deposit lost about 3.5% a year and BIST 100 about 3.1% a year: 100k TL from January 2022 buys only about 84–86k TL worth of goods today. In real terms deposits were down more than 40% at their low in early 2024, before high interest rates began to repair the damage.
+- **Only the diversified multi-asset strategies grew real wealth.** The minimum-risk portfolio grew purchasing power by about 3.2% a year and the equal-weight portfolio by about 5.9% a year.
 - **All three diversified strategies beat BIST 100 and TL deposits, in both TL and USD terms.** The minimum-risk portfolio earned about 9 percentage points more per year than BIST 100, with lower volatility and a shallower drawdown.
-- **BIST 100 barely beat a bank deposit.** It returned 42.5% a year against 41.6% for deposits, but with 29% volatility and a 30% drawdown. Its Sharpe ratio was close to zero.
+- **BIST 100 barely beat a bank deposit.** It returned 42.2% a year against 41.6% for deposits, but with 29% volatility and a 30% drawdown. Its Sharpe ratio was close to zero.
 - **The simple equal-weight portfolio did as well as the optimised ones**, and slightly better on a risk-adjusted basis. This matches a well-known result (DeMiguel, Garlappi & Uppal, 2009): past average returns are poor estimates of future returns.
 - The max-Sharpe portfolio relies most on those return estimates, and it did worst of the three optimised strategies. The minimum-risk portfolio uses only the covariance matrix, which is more stable over time, and it held up better.
 - This result motivates Stages 2–3, which focus on robust estimation.
